@@ -1,0 +1,1259 @@
+
+
+
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- LABOT ŠEIT: Mājaslapas virsraksts pārlūkā -->
+  <title>WEBSTUDIO — Mājaslapu izstrāde biznesam</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================
+       CSS MAINĪGIE (LABOT ŠEIT KRĀSAS, JA VĒLIES)
+       ========================================= */
+    :root {
+      --bg-dark: #070b09;
+      --bg-surface: #0d1411;
+      --bg-card: rgba(16, 26, 21, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(16, 185, 129, 0.45);
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-bright: #34d399;
+      --accent-glow: rgba(16, 185, 129, 0.22);
+      --text-white: #ffffff;
+      --text-muted: #9ca3af;
+      --text-soft: #d1d5db;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --max-width: 1160px;
+      --transition: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 84px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--accent-bright);
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .text-green {
+      color: var(--accent-bright);
+    }
+
+    /* =========================================
+       POGAS
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04120c;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-white);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.875rem;
+      border-radius: 8px;
+    }
+
+    /* =========================================
+       1. NAVIGĀCIJAS JOSLA (NAVBAR)
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 9, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 12px var(--accent-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-white);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--text-white);
+      margin: 0 auto;
+      transition: var(--transition);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      padding: 16px 20px 24px;
+      gap: 14px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      color: var(--text-soft);
+      font-size: 1rem;
+      padding: 6px 0;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* =========================================
+       2. GALVENĀ SADAĻA (HERO)
+       ========================================= */
+    .hero {
+      padding: 88px 0 64px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Zaļais gaismas spīdums aiz virsraksta */
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(860px, 130vw);
+      height: 520px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(16, 185, 129, 0.24) 0%,
+        rgba(16, 185, 129, 0.07) 45%,
+        transparent 72%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-pill span {
+      color: var(--accent-bright);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 6vw, 4.1rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 800;
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .stat-value .icon {
+      color: var(--accent-bright);
+      font-size: 1.1rem;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 560px) {
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    /* =========================================
+       PAKALPOJUMI (PAPILDU SADAĻA NAVIGĀCIJAI)
+       ========================================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--accent-bright);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================
+       3. CENAS (PRICING)
+       ========================================= */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .pricing-card.popular {
+      border-color: var(--border-accent);
+      background: linear-gradient(
+        180deg,
+        rgba(16, 185, 129, 0.11) 0%,
+        rgba(13, 20, 17, 0.95) 55%
+      );
+      box-shadow: 0 12px 40px rgba(16, 185, 129, 0.14);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #04120c;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .plan-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .plan-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .plan-price span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 28px;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    .plan-features li::before {
+      content: "✓ ";
+      color: var(--accent-bright);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .pricing-card .btn {
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================
+       4. KAS JĀZINA, SŪTOT PASŪTĪJUMU (PROCESS)
+       ========================================= */
+    .process-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .process-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .process-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--accent-bright);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .process-item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .process-item p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .process-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================
+       5. ATSAUKSMES (REVIEWS)
+       ========================================= */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .stars {
+      color: var(--accent-bright);
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .review-text {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .reviewer-role {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 900px) {
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================
+       6. PASŪTĪJUMA FORMA
+       ========================================= */
+    .order-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(7, 11, 9, 0.85);
+      color: var(--text-white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-status {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--text-white);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .form-status.visible {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================
+       KĀJENE (FOOTER)
+       ========================================= */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       1. NAVIGĀCIJAS JOSLA
+       ========================================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <!-- LABOT ŠEIT: Savs zīmola / studijas nosaukums -->
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        <span>WEBSTUDIO</span>
+      </a>
+
+      <nav aria-label="Galvenā navigācija">
+        <ul class="nav-links">
+          <li><a href="#pakalpojumi">Pakalpojumi</a></li>
+          <li><a href="#cenas">Cenas</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#atsauksmes">Atsauksmes</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#pasutit" class="btn btn-primary btn-sm">Pasūtīt lapu</a>
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburgerBtn"
+          aria-label="Atvērt izvēlni"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobilā izvēlne -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#pakalpojumi" class="mobile-link">Pakalpojumi</a>
+      <a href="#cenas" class="mobile-link">Cenas</a>
+      <a href="#process" class="mobile-link">Process</a>
+      <a href="#atsauksmes" class="mobile-link">Atsauksmes</a>
+      <a href="#pasutit" class="btn btn-primary btn-sm mobile-link">Pasūtīt lapu</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================
+         2. GALVENĀ SADAĻA (HERO)
+         ========================================= -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-pill">
+          <span>●</span> Mūsdienīga mājaslapu izstrāde
+        </div>
+
+        <!-- LABOT ŠEIT: Galvenais virsraksts -->
+        <h1>
+          Mājaslapas, kas palīdz tavam biznesam <span class="text-green">augt internetā</span>
+        </h1>
+
+        <!-- LABOT ŠEIT: Īss apraksts -->
+        <p>
+          Veidoju ātras, mūsdienīgas un vizuāli pievilcīgas mājaslapas, kas izskatās nevainojami gan telefonā, gan datorā un pārvērš apmeklētājus reālos klientos.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#pasutit" class="btn btn-primary">Pasūtīt mājaslapu →</a>
+          <a href="#cenas" class="btn btn-outline">Apskatīt cenas</a>
+        </div>
+
+        <!-- 3 statistikas rādītāji -->
+        <div class="hero-stats">
+          <div>
+            <div class="stat-value"><span class="icon">📱</span> 100%</div>
+            <div class="stat-label">Pielāgots telefoniem</div>
+          </div>
+          <div>
+            <div class="stat-value"><span class="icon">⚡</span> 5–14 d.</div>
+            <div class="stat-label">Ātra izstrāde</div>
+          </div>
+          <div>
+            <div class="stat-value"><span class="icon">🛡️</span> 24/7</div>
+            <div class="stat-label">Atbalsts un palīdzība</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         PAKALPOJUMI
+         ========================================= -->
+    <section id="pakalpojumi">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Pakalpojumi</div>
+          <h2 class="section-title">Ko es izstrādāju?</h2>
+          <p class="section-subtitle">
+            No vienkāršas vizītkartes līdz pilnvērtīgam biznesa risinājumam ar skaidru struktūru un ātru ielādi.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card">
+            <div class="card-icon">01</div>
+            <h3>Vizītkartes un Landing lapas</h3>
+            <p>
+              Kodolīgas vienas vai vairāku sadaļu lapas pakalpojumu prezentēšanai, reklāmas kampaņām un ātrai klientu piesaistei.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">02</div>
+            <h3>Biznesa mājaslapas</h3>
+            <p>
+              Pilnvērtīgas lapas uzņēmumiem ar pakalpojumu aprakstiem, cenu sadaļu, atsauksmēm un ērtu pieprasījumu formu.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">03</div>
+            <h3>Dizaina atsvaidzināšana un publicēšana</h3>
+            <p>
+              Novecojušu lapu pārbūve modernā stilā, pielāgošana mobilajiem ekrāniem un palīdzība ar publicēšanu internetā.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         3. CENAS (LABOT ŠEIT SAVAS CENAS UN PAKETES)
+         ========================================= -->
+    <section id="cenas">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Cenas</div>
+          <h2 class="section-title">Caurspīdīgas cenas bez slēptām izmaksām</h2>
+          <p class="section-subtitle">
+            Izvēlies sev piemērotāko sākumpunktu — precīzu tāmi apstiprinām pirms darba sākšanas.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- 1. Pakete -->
+          <article class="pricing-card">
+            <div>
+              <h3 class="plan-name">Starta vizītkarte</h3>
+              <p class="plan-desc">Ideāli meistariem, speciālistiem un jauniem projektiem.</p>
+              <!-- LABOT ŠEIT: Cena -->
+              <div class="plan-price">no 150 € <span>/ projekts</span></div>
+              <ul class="plan-features">
+                <li>1 lapa ar galvenajām sadaļām</li>
+                <li>Pilnībā pielāgots telefonam un datoram</li>
+                <li>Kontaktu / pasūtījuma forma</li>
+                <li>Izstrāde 3–5 darba dienās</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline select-plan-btn"
+              data-package="Starta vizītkarte (no 150 €)"
+            >
+              Izvēlēties
+            </button>
+          </article>
+
+          <!-- 2. Pakete (Populārākā — izcelta) -->
+          <article class="pricing-card popular">
+            <div class="popular-tag">Populārākā izvēle</div>
+            <div>
+              <h3 class="plan-name">Biznesa mājaslapa</h3>
+              <p class="plan-desc">Pilns risinājums uzņēmumiem, kas vēlas vairāk klientu.</p>
+              <!-- LABOT ŠEIT: Cena -->
+              <div class="plan-price">no 350 € <span>/ projekts</span></div>
+              <ul class="plan-features">
+                <li>Vairākas sadaļas (Pakalpojumi, Cenas, FAQ, Atsauksmes)</li>
+                <li>Moderns dizains un ātra ielāde</li>
+                <li>Pamata SEO (virsraksti, apraksti, struktūra)</li>
+                <li>Izstrāde 7–10 darba dienās</li>
+                <li>14 dienu bezmaksas labojumi pēc palaišanas</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary select-plan-btn"
+              data-package="Biznesa mājaslapa (no 350 €)"
+            >
+              Izvēlēties
+            </button>
+          </article>
+
+          <!-- 3. Pakete -->
+          <article class="pricing-card">
+            <div>
+              <h3 class="plan-name">Individuāls risinājums</h3>
+              <p class="plan-desc">Pielāgota funkcionalitāte, katalogi vai speciāls dizains.</p>
+              <!-- LABOT ŠEIT: Cena -->
+              <div class="plan-price">no 600 € <span>/ projekts</span></div>
+              <ul class="plan-features">
+                <li>Individuāla struktūra pēc tava uzdevuma</li>
+                <li>Interaktīvi elementi un paplašinātas sadaļas</li>
+                <li>Palīdzība ar domēna un hostingu pieslēgšanu</li>
+                <li>Prioritārs atbalsts un konsultācijas</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline select-plan-btn"
+              data-package="Individuāls risinājums (no 600 €)"
+            >
+              Izvēlēties
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         4. KAS JĀZINA, SŪTOT PASŪTĪJUMU
+         ========================================= -->
+    <section id="process">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Sadarbības noteikumi</div>
+          <h2 class="section-title">Kas jāzina, sūtot pasūtījumu?</h2>
+          <p class="section-subtitle">
+            Lai darbs ritētu ātri un bez pārpratumiem, pirms pasūtījuma nosūtīšanas padomā par šiem punktiem:
+          </p>
+        </div>
+
+        <div class="process-list">
+          <div class="process-item">
+            <div class="process-num">1</div>
+            <div>
+              <h3>Mājaslapas mērķis un sadaļas</h3>
+              <p>
+                Vai lapas galvenais mērķis ir saņemt zvanus/ziņas, pārdot pakalpojumu vai pastāstīt par uzņēmumu, un kādas sadaļas tajā vajag.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-num">2</div>
+            <div>
+              <h3>Teksti, logo un attēli</h3>
+              <p>
+                Vai tev jau ir savs logo, fotogrāfijas un apraksti, vai arī tos nepieciešams sagatavot un uzrakstīt no nulles.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-num">3</div>
+            <div>
+              <h3>Domēns un hostings</h3>
+              <p>
+                Vai tev jau ir reģistrēts domēns (piemēram, <code>tavslapa.lv</code>) un vieta internetā, kur lapa tiks uzturēta.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <div class="process-num">4</div>
+            <div>
+              <h3>Vēlamais stils un piemēri</h3>
+              <p>
+                Vari atsūtīt 1–3 mājaslapu piemērus, kuru dizains vai krāsas tev patīk — tas palīdz ātrāk trāpīt tieši tavā gaumē.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-item" style="grid-column: 1 / -1;">
+            <div class="process-num">5</div>
+            <div>
+              <h3>Termiņi un apmaksas kārtība</h3>
+              <p>
+                Darbu uzsākam pēc detaļu saskaņošanas (parasti ar <strong>50% priekšapmaksu</strong>, bet atlikusī daļa — pēc lapas apstiprināšanas pirms nodošanas).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         5. ATSAUKSMES (LABOT ŠEIT KLIENTU ATSAUKSMES)
+         ========================================= -->
+    <section id="atsauksmes">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Atsauksmes</div>
+          <h2 class="section-title">Ko saka klienti</h2>
+          <p class="section-subtitle">
+            Reāli iespaidi par sadarbību, komunikāciju un gala rezultātu.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="card">
+            <div class="stars" aria-label="5 no 5 zvaigznēm">★★★★★</div>
+            <p class="review-text">
+              “Mums vajadzēja ātru un glītu mājaslapu pakalpojumiem. Viss tika izdarīts solītajā laikā, un klienti uzreiz sāka rakstīt caur formu.”
+            </p>
+            <div class="reviewer-name">Mārtiņš Kalniņš</div>
+            <div class="reviewer-role">SIA “Ziemeļu Meistars”</div>
+          </article>
+
+          <article class="card">
+            <div class="stars" aria-label="5 no 5 zvaigznēm">★★★★★</div>
+            <p class="review-text">
+              “Ļoti patika, ka nebija jāiedziļinās tehniskos sīkumos — saņēmu skaidrus padomus, kā labāk sakārtot cenas un aprakstus.”
+            </p>
+            <div class="reviewer-name">Kristīne Ozola</div>
+            <div class="reviewer-role">Studija “Kustība &amp; Forma”</div>
+          </article>
+
+          <article class="card">
+            <div class="stars" aria-label="5 no 5 zvaigznēm">★★★★★</div>
+            <p class="review-text">
+              “Telefonā lapa izskatās tikpat labi kā datorā. Lieliska cenas un kvalitātes attiecība, noteikti iesaku.”
+            </p>
+            <div class="reviewer-name">Edgars Bērziņš</div>
+            <div class="reviewer-role">Auto serviss “RigaDrive”</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         6. PASŪTĪJUMA FORMA
+         ========================================= -->
+    <section id="pasutit">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Pasūtījums</div>
+          <h2 class="section-title">Sākam tavu projektu</h2>
+          <p class="section-subtitle">
+            Aizpildi formu — vari uzreiz nosūtīt pieprasījumu uz e-pastu vai atvērt ziņu WhatsApp.
+          </p>
+        </div>
+
+        <div class="order-box">
+          <form id="orderForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="clientName">Vārds, uzvārds *</label>
+                <input
+                  type="text"
+                  id="clientName"
+                  name="clientName"
+                  placeholder="Piemēram, Jānis"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="clientContact">E-pasts vai telefons *</label>
+                <input
+                  type="text"
+                  id="clientContact"
+                  name="clientContact"
+                  placeholder="janis@piemers.lv vai +371 20000000"
+                  required
+                />
+              </div>
+
+              <div class="form-group full">
+                <label for="selectedPackage">Izvēlētā pakete</label>
+                <select id="selectedPackage" name="selectedPackage">
+                  <option value="Starta vizītkarte (no 150 €)">Starta vizītkarte — no 150 €</option>
+                  <option value="Biznesa mājaslapa (no 350 €)" selected>Biznesa mājaslapa — no 350 €</option>
+                  <option value="Individuāls risinājums (no 600 €)">Individuāls risinājums — no 600 €</option>
+                  <option value="Vēlos konsultāciju">Vēlos konsultāciju</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="projectDetails">Īss apraksts par vēlamo mājaslapu *</label>
+                <textarea
+                  id="projectDetails"
+                  name="projectDetails"
+                  placeholder="Apraksti savu darbības jomu, vēlamās sadaļas, vai ir gatavi materiāli un kad vēlies lapu palaist..."
+                  required
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                Nosūtīt pasūtījumu (E-pasts)
+              </button>
+              <button type="button" id="whatsappBtn" class="btn btn-outline">
+                Sūtīt caur WhatsApp
+              </button>
+            </div>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================
+       KĀJENE
+       ========================================= -->
+  <footer>
+    <div class="container footer-inner">
+      <!-- LABOT ŠEIT: Savs e-pasts un tālrunis -->
+      <div>
+        <strong>WEBSTUDIO</strong> · E-pasts: <a href="mailto:tavsepasts@piemers.lv">tavsepasts@piemers.lv</a>
+      </div>
+      <div>© <span id="year"></span> Visas tiesības aizsargātas.</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================
+    // LABOT ŠEIT: Tavi kontaktdati ziņu nosūtīšanai
+    // =========================================
+    const MY_EMAIL = "tavsepasts@piemers.lv";     // Nomaini uz savu e-pastu
+    const MY_WHATSAPP = "37120000000";            // Nomaini uz savu numuru formātā 371XXXXXXXX (bez + un atstarpēm)
+
+    // Tekošais gads kājenē
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobilās "hamburger" izvēlnes pārslēgšana
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    hamburgerBtn.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("open");
+      hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Cenu karšu pogas "Izvēlēties" -> aizritina uz formu un izvēlas paketi
+    const packageSelect = document.getElementById("selectedPackage");
+    const orderSection = document.getElementById("pasutit");
+
+    document.querySelectorAll(".select-plan-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pkg = btn.getAttribute("data-package");
+        if (pkg && packageSelect) {
+          packageSelect.value = pkg;
+        }
+        orderSection.scrollIntoView({ behavior: "smooth" });
+        document.getElementById("clientName").focus({ preventScroll: true });
+      });
+    });
+
+    // Palīgfunkcija teksta savākšanai no formas
+    function getOrderSummary() {
+      const name = document.getElementById("clientName").value.trim();
+      const contact = document.getElementById("clientContact").value.trim();
+      const pkg = packageSelect.value;
+      const details = document.getElementById("projectDetails").value.trim();
+
+      return {
+        name,
+        contact,
+        pkg,
+        details,
+        text:
+          `Jauns mājaslapas pasūtījums:\n` +
+          `Vārds: ${name || "-"}\n` +
+          `Kontakti: ${contact || "-"}\n` +
+          `Pakete: ${pkg}\n` +
+          `Apraksts: ${details || "-"}`
+      };
+    }
+
+    const orderForm = document.getElementById("orderForm");
+    const formStatus = document.getElementById("formStatus");
+
+    // E-pasta formas apstrāde (parāda paziņojumu + atver e-pasta klientu)
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = getOrderSummary();
+
+      const subject = encodeURIComponent(`Mājaslapas pasūtījums — ${data.pkg}`);
+      const body = encodeURIComponent(data.text);
+      const mailtoUrl = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+
+      formStatus.innerHTML =
+        `<strong>Pieprasījums sagatavots!</strong> Atveras tavs e-pasta klients uz <code>${MY_EMAIL}</code>. ` +
+        `Ja tas neatvērās automātiski, vari nokopēt aprakstu vai nosūtīt caur WhatsApp.`;
+      formStatus.classList.add("visible");
+
+      window.location.href = mailtoUrl;
+    });
+
+    // WhatsApp poga
+    document.getElementById("whatsappBtn").addEventListener("click", () => {
+      const data = getOrderSummary();
+      const waUrl = `https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(data.text)}`;
+
+      formStatus.innerHTML =
+        `<strong>Atveram WhatsApp...</strong> Ziņa ar izvēlēto paketi un aprakstu jau ir sagatavota.`;
+      formStatus.classList.add("visible");
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
